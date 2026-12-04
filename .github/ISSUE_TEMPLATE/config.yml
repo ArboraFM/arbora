@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/ArboraFM/arbora/discussions
+    about: Ask a question or discuss an idea with the community.
+  - name: Contact
+    url: https://arborafm.dev
+    about: For license, purchase or private matters, contact us through the website.
