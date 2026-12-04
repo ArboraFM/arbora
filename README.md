@@ -1,4 +1,8 @@
-# Arbora
+<p align="center">
+  <img src=".github/logo.png" alt="Arbora logo" width="128" height="128">
+</p>
+
+<h1 align="center">Arbora</h1>
 
 Arbora is a fast desktop file manager for Windows, macOS and Linux, with tabs, previews,
 and built-in access to SSH/SFTP, FTP/FTPS, WebDAV, S3 and Google Drive.
