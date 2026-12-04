@@ -235,5 +235,5 @@ Arbora is closed source. This repository hosts its releases, issue tracker and d
 
 <div align="center">
 <br>
-<sub>Made with care for people who love file managers. © Arbora</sub>
+<sub>Made with care for people who love file managers. © 2026 Arbora. All rights reserved. See <a href="LICENSE">LICENSE</a>.</sub>
 </div>
