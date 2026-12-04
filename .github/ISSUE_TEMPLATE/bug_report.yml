@@ -9,7 +9,7 @@ body:
     id: version
     attributes:
       label: Arbora version
-      description: Shown in Settings → About.
+      description: Shown in the app menu → About Arbora.
       placeholder: e.g. 1.2.0
     validations:
       required: true
