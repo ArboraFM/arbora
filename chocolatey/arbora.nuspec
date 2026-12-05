@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>arbora</id>
+    <version>0.9.7</version>
+    <title>Arbora</title>
+    <authors>Arbora</authors>
+    <owners>ArboraFM</owners>
+    <projectUrl>https://arborafm.dev</projectUrl>
+    <packageSourceUrl>https://github.com/ArboraFM/arbora/tree/main/chocolatey</packageSourceUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/ArboraFM/arbora@main/.github/logo.png</iconUrl>
+    <copyright>Copyright (c) 2026 Arbora</copyright>
+    <licenseUrl>https://arborafm.dev/license</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <docsUrl>https://arborafm.dev/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/ArboraFM/arbora/issues</bugTrackerUrl>
+    <tags>arbora file-manager file-explorer dual-pane ssh sftp ftp webdav s3 terminal keyboard</tags>
+    <summary>Fast, keyboard-first file manager with dual panes, rich previews, content search, a built-in terminal and SSH/SFTP.</summary>
+    <description>Arbora is a fast, keyboard-first file manager for Windows, macOS and Linux.
+
+- Dual panes, tabs and Columns view, with Vim-style keys if you want them
+- Rich previews of images, PDFs, media, code and archives
+- Content search and a built-in terminal next to your files
+- First-class remote locations: SSH/SFTP, FTP/FTPS, WebDAV, S3 and Google Drive
+- Background transfers you can pause, resume and undo
+
+The Community edition is free to use. Pro features need a license key, or a free trial, from https://arborafm.dev/license.
+
+## Package notes
+
+- Installs for the user who runs Chocolatey, under `%LOCALAPPDATA%\Arbora`, like the regular installer does.
+- Requires 64-bit Windows 10 1809 or later. The installer adds the Microsoft Edge WebView2 Runtime if it is missing.
+- Explorer integration is optional and off by default; turn it on from Arbora&apos;s Preferences.
+</description>
+    <releaseNotes>Arbora 0.9.7 speaks 11 new languages, turns clipboard text and images straight into files, adds SHA-256 verification and clutter-free extraction, and sharpens the macOS experience.
+
+- **Arbora in your language.** Now available in German, Spanish, Italian, Brazilian Portuguese, Dutch, Polish, Russian, Japanese, Korean, and Simplified &amp; Traditional Chinese—auto-matched to your system locale, including regional Chinese variants and localized file-size formatting. Download, update, and switch language packs in one step from a single Preferences menu showing pack sizes upfront.
+- **Paste text and images as files.** Paste clipboard text or images straight into a folder as undoable, ready-to-rename files (such as `Pasted text.txt` or `Pasted image.png`). Press `Ctrl+Shift+V` (`Cmd+Shift+V` on macOS) or use **Paste as File** from a folder&apos;s context menu anytime.
+- **Verify checksums.** *Verify Checksum…* calculates a file&apos;s SHA-256 hash so you can copy it or check it against a pasted value, a `SHA256SUMS` line, or your clipboard automatically.
+- **Clutter-free Extract Here.** Extracts archives into a folder named after the archive—or keeps a single top-level folder as-is so you never end up with a folder inside a folder.
+- **macOS upgrades.** Adds a *Reveal in Arbora* command, Finder-native delete shortcuts (`Cmd+Backspace` for Trash, `Option+Cmd+Backspace` to delete immediately in both standard and Vim modes), real file copies instead of links when dragging to Finder, and fixed SSH connections.
+- **Fixes &amp; accessibility.** Vertical mouse-wheel scrolling now works in Compact view (`Ctrl+wheel` still zooms), the transfer panel&apos;s pause button stays anchored beside cancel regardless of filename length, drag-and-drop and Quick Preview now work properly with active filters, and Linux screen readers can navigate Clean Folder&apos;s Sizes list as a tree.
+
+Full release: https://github.com/ArboraFM/arbora/releases/tag/0.9.7</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
