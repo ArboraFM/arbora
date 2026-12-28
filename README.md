@@ -4,10 +4,10 @@
 
 # Arbora
 
-### File management at terminal speed.
+### Your files, servers, and shell. One window.
 
-A fast, keyboard-first file manager for **Linux, Windows and macOS**,<br>
-with dual panes, rich previews, content search, a built-in terminal and first-class SSH/SFTP.
+A fast, Rust-powered file manager for **Linux, Windows and macOS**,<br>
+with dual panes, rich previews, content search, SSH/SFTP and a shell in every tab.
 
 [![Latest release](https://img.shields.io/github/v/release/ArboraFM/arbora?label=release&color=0c9a6b&style=flat-square)](https://github.com/ArboraFM/arbora/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/ArboraFM/arbora/total?color=0c9a6b&style=flat-square)](https://github.com/ArboraFM/arbora/releases)
@@ -17,6 +17,7 @@ with dual panes, rich previews, content search, a built-in terminal and first-cl
 **[Download](https://arborafm.dev/download)** ·
 **[Website](https://arborafm.dev)** ·
 **[Features](https://arborafm.dev/features)** ·
+**[User guide](https://arborafm.dev/docs)** ·
 **[Releases](https://github.com/ArboraFM/arbora/releases)** ·
 **[Report a bug](https://github.com/ArboraFM/arbora/issues/new/choose)**
 
@@ -31,7 +32,7 @@ with dual panes, rich previews, content search, a built-in terminal and first-cl
 
 ## Why Arbora
 
-Plenty of apps can copy files. Arbora is built around the things you do fifty times a day.
+Built for speed, with nothing in your way: one quiet, keyboard-first workspace for everything you do with files.
 
 <table>
 <tr>
@@ -41,10 +42,10 @@ Plenty of apps can copy files. Arbora is built around the things you do fifty ti
 
 Stop expanding the same folder trees all day. Arbora remembers where you work and takes you there from the keyboard.
 
-- **Jump** to any folder you visit often by typing a few letters.
+- **Jump** with `Ctrl+K` / `⌘K`: type a few letters of any folder you've visited.
 - **Just type** in a folder and the list narrows to matching names.
-- **Search** names or contents, with results streaming in as they're found. No background indexer.
-- **Workspaces** reopen each project with its tabs, panes and theme. *(Pro)*
+- **Search** names or contents with ripgrep, with results streaming in as they're found. No background indexer.
+- **Workspaces** reopen each project with its tabs, panes, history and theme. *(Pro)*
 
 </td>
 <td width="50%" valign="top">
@@ -67,7 +68,7 @@ Stop expanding the same folder trees all day. Arbora remembers where you work an
 </td>
 <td width="50%" valign="top">
 
-### 🌐 Your servers feel like local folders
+### 🌐 Your servers, beside local files
 
 Browse, preview and copy remote files right beside your local ones.
 
@@ -76,19 +77,21 @@ Browse, preview and copy remote files right beside your local ones.
 - **Transfers** you can pause, resume and retry.
 - **One-click reconnect** when the Wi-Fi drops; your view stays put.
 - Also **FTP/FTPS, WebDAV, S3 and Google Drive**.
+- Community keeps one remote connection open at a time; Pro opens several.
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 🖥️ A terminal that follows you
+### 🖥️ A shell wired into every tab
 
 No more `cd`-ing to the folder you're already looking at. Every tab has its own shells, right below its files.
 
-- Follow the file pane, or push its folder to the shell.
-- `Ctrl`+click paths in the output to open them.
-- Run scripts, `Makefile` targets and `package.json` scripts from the File menu.
+- Keep several shells per tab, and search their scrollback.
+- Drop files in for their paths, or `Ctrl`/`⌘`+click paths in the output to open them.
+- Optionally let the file pane follow the shell's folder.
+- Run scripts, `Makefile` targets and `package.json` scripts (Linux and macOS).
 
 </td>
 <td width="50%" valign="top">
@@ -112,6 +115,10 @@ No more `cd`-ing to the folder you're already looking at. Every tab has its own 
 
 <img src=".github/assets/demo-ssh-workspace.gif" alt="Working with a remote server over SSH" width="800">
 
+<br><br>
+
+<img src=".github/assets/demo-linked-tabs.gif" alt="Linking two tabs so both panes open matching folders together" width="800">
+
 </div>
 
 ## And everything else
@@ -121,16 +128,16 @@ No more `cd`-ing to the folder you're already looking at. Every tab has its own 
 <td width="50%" align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/quick-preview-dark.png">
-  <img src=".github/assets/quick-preview-light.png" alt="Quick Preview with inline editing">
+  <img src=".github/assets/quick-preview-light.png" alt="A multi-page PDF in Quick Preview with its thumbnail strip and details">
 </picture>
-<br><b>Quick Preview</b>: 300+ formats, inline text editing
+<br><b>Quick Preview</b>: photos, PDFs, Office files, books, media and code; edit text and crop pictures in place
 </td>
 <td width="50%" align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/office-preview-dark.png">
-  <img src=".github/assets/office-preview-light.png" alt="Previewing an Office document">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/linked-tabs-dark.png">
+  <img src=".github/assets/linked-tabs-light.png" alt="Two linked tabs following matching folders">
 </picture>
-<br><b>Office &amp; PDF previews</b> without opening another app
+<br><b>Linked tabs</b>: two panes that move as one <i>(Pro)</i>
 </td>
 </tr>
 <tr>
@@ -143,24 +150,43 @@ No more `cd`-ing to the folder you're already looking at. Every tab has its own 
 </td>
 <td width="50%" align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/themes-dark.png">
-  <img src=".github/assets/themes-light.png" alt="Theme picker">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/clean-folder-dark.png">
+  <img src=".github/assets/clean-folder-light.png" alt="Clean Folder ranking project folders by size">
 </picture>
-<br><b>Themes</b>, light and dark, per workspace
+<br><b>Clean Folder</b>: find what's filling your disk, as a tree or treemap
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/backup-dark.png">
+  <img src=".github/assets/backup-light.png" alt="Previewing a backup before it is written">
+</picture>
+<br><b>Backup &amp; Restore</b>: versioned backups on any drive <i>(Pro)</i>
+</td>
+<td width="50%" align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/themes-dark.png">
+  <img src=".github/assets/themes-light.png" alt="The theme collection in Preferences">
+</picture>
+<br><b>12 built-in themes</b>, light and dark, plus Theme Studio to make your own
 </td>
 </tr>
 </table>
 
-Also: Columns and Grid views, folder diffs, one-way sync, Clean Folder disk-usage trees, archives,
-checksum verification, file tags, a command palette, Vim-style keys, a JSON config you can keep in your dotfiles,
-and 12 languages.
+**Also in Community:** Columns and Grid views, folder presets with photo, audio and video columns, Tab Sets,
+an unlimited Drop Stack to gather files and move them together, a transfer queue with session Undo, archives,
+SHA-256 verification, file tags, a command palette, Vim mode, a JSON config you can keep in your dotfiles, and 12 languages.
+
+**Also in Pro:** Flat View across subfolders, folder compare and one-way sync, a duplicate file finder,
+saved searches and collections, and image and PDF size reduction.
 
 ## Download
 
 | Platform | Packages | Requirements |
 | --- | --- | --- |
 | **Windows** | Installer (`.exe`), portable `.zip` / `.7z` | Windows 10 or later, x64 |
-| **macOS** | Universal `.dmg`, or Apple silicon `.dmg` | Apple silicon & Intel |
+| **macOS** | Universal `.dmg`, or Apple silicon `.dmg` | macOS 13.1 or later, Apple silicon & Intel |
 | **Linux** | `.deb`, `.rpm`, `.AppImage`, `.flatpak` | x64 & arm64 |
 
 **[→ Latest release on GitHub](https://github.com/ArboraFM/arbora/releases/latest)** &nbsp;or&nbsp; **[→ arborafm.dev/download](https://arborafm.dev/download)**
@@ -175,10 +201,15 @@ Each release lists a `SHA256SUMS` file: `sha256sum -c SHA256SUMS --ignore-missin
 
 |  | Community | Pro |
 | --- | :---: | :---: |
-| All core features, local and remote | ✅ | ✅ |
-| Remote connections open at once | 1 | Several |
-| Workspaces, server-side search and more | | ✅ |
-| Price | **Free, forever** | One-time purchase, [see pricing](https://arborafm.dev/license) |
+| Dual panes, previews, search, terminal, batch rename | ✅ | ✅ |
+| Clean Folder, Drop Stack, Theme Studio | ✅ | ✅ |
+| Remote connections, with search and folder jumps | One at a time | Several at once |
+| Workspaces, linked tabs, Flat View, saved searches | | ✅ |
+| Compare & Sync, Backup & Restore, Duplicate Finder | | ✅ |
+| Price | **Free, forever** | One-time purchase: **$29** Personal during the beta (regular price $49) |
+
+Pro includes 1 year of updates, and you keep your version forever. Commercial licenses are $99 during the beta;
+see [pricing](https://arborafm.dev/license).
 
 No subscription, no account, no ads. Pro keys are verified offline on your device.
 There's a 14-day free trial and a 30-day money-back guarantee.
@@ -197,6 +228,13 @@ the server's own `grep` or SFTP remotely. Folder reads cancel as soon as you nav
 
 Never. Tags, collections and folder indexes are stored in Arbora's own config folder, not next to your files.
 Uninstall it and your filesystem is untouched.
+</details>
+
+<details>
+<summary><b>How does Arbora keep file operations safe?</b></summary>
+
+Replacements are staged next to the original before they're committed, batch renames preview every change,
+and supported local moves, copies and renames can be undone for the rest of the session.
 </details>
 
 <details>
