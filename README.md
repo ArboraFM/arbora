@@ -6,9 +6,14 @@
 
 ### Your files, servers, and shell. One window.
 
-A fast, Rust-powered file manager for **Linux, Windows and macOS**,<br>
-with dual panes, rich previews, content search, SSH/SFTP and a shell in every tab.
+A fast, Rust-powered dual-pane file manager for **Linux, Windows and macOS** —<br>
+with rich previews, ripgrep content search, SSH/SFTP and an embedded terminal in every tab.
 
+<sub><b>Source-closed desktop app</b> · <b>Free forever Community edition</b> · Public releases, roadmap voting, issues &amp; discussions</sub>
+
+<br><br>
+
+[![GitHub stars](https://img.shields.io/github/stars/ArboraFM/arbora?style=flat-square&logo=github&color=0c9a6b)](https://github.com/ArboraFM/arbora/stargazers)
 [![Latest release](https://img.shields.io/github/v/release/ArboraFM/arbora?label=release&color=0c9a6b&style=flat-square)](https://github.com/ArboraFM/arbora/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/ArboraFM/arbora/total?color=0c9a6b&style=flat-square)](https://github.com/ArboraFM/arbora/releases)
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-0b7b57?style=flat-square)](https://arborafm.dev/download)
@@ -16,10 +21,10 @@ with dual panes, rich previews, content search, SSH/SFTP and a shell in every ta
 
 **[Download](https://arborafm.dev/download)** ·
 **[Website](https://arborafm.dev)** ·
-**[Features](https://arborafm.dev/features)** ·
-**[User guide](https://arborafm.dev/docs)** ·
-**[Releases](https://github.com/ArboraFM/arbora/releases)** ·
-**[Report a bug](https://github.com/ArboraFM/arbora/issues/new/choose)**
+**[500k-file Benchmark](https://arborafm.dev/blog/half-a-million-files)** ·
+**[User Guide](https://arborafm.dev/docs)** ·
+**[Vote on Features](https://github.com/ArboraFM/arbora/issues?q=is%3Aopen+label%3Afeature-request+sort%3Areactions-%2B1-desc)** ·
+**[Releases](https://github.com/ArboraFM/arbora/releases)**
 
 <br>
 
@@ -28,11 +33,35 @@ with dual panes, rich previews, content search, SSH/SFTP and a shell in every ta
   <img src=".github/assets/dual-pane-ssh-light.png" alt="Arbora with a local project on the left, an SSH server on the right, and a paused transfer between them" width="900">
 </picture>
 
+<br>
+<sub>If you're bookmarking Arbora to try later or following releases, a ⭐ on this repo helps others discover it.</sub>
+
 </div>
 
-## Why Arbora
+---
 
-Built for speed, with nothing in your way: one quiet, keyboard-first workspace for everything you do with files.
+## Why developers switch to Arbora
+
+- **Native Rust core, zero Electron:** Built on [Tauri](https://tauri.app) (OS native webview + multithreaded Rust/Tokio backend). Only visible rows render.
+- **Zero AI, zero bloat:** 100% deterministic file tools — no copilot, no chat sidebar, no ads, no accounts.
+- **Zero background daemons:** No disk-scanning indexer running when you aren't looking. Searches run on demand with ripgrep.
+- **Zero folder litter:** Never drops `.DS_Store` or hidden metadata files into your folders. Settings and keymaps are plain JSON you can keep in dotfiles.
+
+## Benchmarked on 500,000 files
+
+We tested Arbora on a half-million-entry directory and published every bottleneck we fixed — including the exact changes that cut keyboard scroll latency by 10x.
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| **500,000-entry folder load** | 7.7 s | **~3 s** |
+| **Arrow-key navigation latency (p50)** | 117 ms | **11 ms** |
+| **Idle CPU (watcher fix)** | 5 cores | **~0%** |
+
+<sub>Measured on Linux tmpfs under Xvfb; Windows and macOS timings differ. **[Read the 500k-file engineering postmortem →](https://arborafm.dev/blog/half-a-million-files)**</sub>
+
+---
+
+## Core workflow
 
 <table>
 <tr>
@@ -43,8 +72,8 @@ Built for speed, with nothing in your way: one quiet, keyboard-first workspace f
 Stop expanding the same folder trees all day. Arbora remembers where you work and takes you there from the keyboard.
 
 - **Jump** with `Ctrl+K` / `⌘K`: type a few letters of any folder you've visited.
-- **Just type** in a folder and the list narrows to matching names.
-- **Search** names or contents with ripgrep, with results streaming in as they're found. No background indexer.
+- **Type to filter** in any folder — forgiving on word order, case and accents.
+- **Streamed ripgrep search** for filenames and file contents; stop anytime and keep what it found.
 - **Workspaces** reopen each project with its tabs, panes, history and theme. *(Pro)*
 
 </td>
@@ -74,10 +103,9 @@ Browse, preview and copy remote files right beside your local ones.
 
 - **Zero install** on the server: Arbora speaks plain SSH and SFTP.
 - **Your `~/.ssh/config` just works**: aliases, keys, agent and jump hosts.
-- **Transfers** you can pause, resume and retry.
-- **One-click reconnect** when the Wi-Fi drops; your view stays put.
-- Also **FTP/FTPS, WebDAV, S3 and Google Drive**.
-- Community keeps one remote connection open at a time; Pro opens several.
+- **Transfers** you can pause, resume and retry, with session Undo on local changes.
+- **One-click reconnect** when Wi-Fi drops; your view stays put.
+- Also **FTP/FTPS, WebDAV, S3 and Google Drive** (one connection at a time in Community; concurrent connections in Pro).
 
 </td>
 </tr>
@@ -86,12 +114,12 @@ Browse, preview and copy remote files right beside your local ones.
 
 ### 🖥️ A shell wired into every tab
 
-No more `cd`-ing to the folder you're already looking at. Every tab has its own shells, right below its files.
+No more `cd`-ing to the folder you're already looking at. Every tab keeps its own shells, right below its files.
 
-- Keep several shells per tab, and search their scrollback.
-- Drop files in for their paths, or `Ctrl`/`⌘`+click paths in the output to open them.
-- Optionally let the file pane follow the shell's folder.
-- Run scripts, `Makefile` targets and `package.json` scripts (Linux and macOS).
+- Keep several local or SSH shells per tab, and search their scrollback with regex.
+- Drop files in for their quoted paths, or `Ctrl`/`⌘`+click paths in compiler/grep output to open them in the pane.
+- Optionally let the file pane follow the shell's `cd`.
+- Run scripts, `Makefile`, `justfile` and `package.json` targets from the item menu (Linux and macOS).
 
 </td>
 <td width="50%" valign="top">
@@ -111,7 +139,9 @@ No more `cd`-ing to the folder you're already looking at. Every tab has its own 
 
 <img src=".github/assets/demo-quick-search.gif" alt="Jumping between folders and searching file contents" width="800">
 
-<br><br>
+<details>
+<summary><b>More demos:</b> SSH workspace &amp; Linked tabs</summary>
+<br>
 
 <img src=".github/assets/demo-ssh-workspace.gif" alt="Working with a remote server over SSH" width="800">
 
@@ -119,9 +149,11 @@ No more `cd`-ing to the folder you're already looking at. Every tab has its own 
 
 <img src=".github/assets/demo-linked-tabs.gif" alt="Linking two tabs so both panes open matching folders together" width="800">
 
+</details>
+
 </div>
 
-## And everything else
+## Built-in tools, zero clutter
 
 <table>
 <tr>
@@ -130,14 +162,14 @@ No more `cd`-ing to the folder you're already looking at. Every tab has its own 
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/quick-preview-dark.png">
   <img src=".github/assets/quick-preview-light.png" alt="A multi-page PDF in Quick Preview with its thumbnail strip and details">
 </picture>
-<br><b>Quick Preview</b>: photos, PDFs, Office files, books, media and code; edit text and crop pictures in place
+<br><b>Quick Preview</b>: photos, PDFs, Office files, EPUBs, media, installers and code; edit text and crop pictures in place
 </td>
 <td width="50%" align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/linked-tabs-dark.png">
   <img src=".github/assets/linked-tabs-light.png" alt="Two linked tabs following matching folders">
 </picture>
-<br><b>Linked tabs</b>: two panes that move as one <i>(Pro)</i>
+<br><b>Linked tabs</b>: two panes that move in lockstep <i>(Pro)</i>
 </td>
 </tr>
 <tr>
@@ -146,7 +178,7 @@ No more `cd`-ing to the folder you're already looking at. Every tab has its own 
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/batch-rename-dark.png">
   <img src=".github/assets/batch-rename-light.png" alt="Batch rename with a character-level diff">
 </picture>
-<br><b>Batch rename</b> with a character-by-character preview
+<br><b>Batch rename</b> with stacked rules, collision checks and live diffs
 </td>
 <td width="50%" align="center">
 <picture>
@@ -162,114 +194,86 @@ No more `cd`-ing to the folder you're already looking at. Every tab has its own 
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/backup-dark.png">
   <img src=".github/assets/backup-light.png" alt="Previewing a backup before it is written">
 </picture>
-<br><b>Backup &amp; Restore</b>: versioned backups on any drive <i>(Pro)</i>
+<br><b>Backup &amp; Restore</b>: incremental versioned backups on any drive <i>(Pro)</i>
 </td>
 <td width="50%" align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/themes-dark.png">
   <img src=".github/assets/themes-light.png" alt="The theme collection in Preferences">
 </picture>
-<br><b>12 built-in themes</b>, light and dark, plus Theme Studio to make your own
+<br><b>12 built-in themes</b> (light &amp; dark) + Theme Studio (<a href="https://arborafm.dev/community">Community Themes</a>)
 </td>
 </tr>
 </table>
 
-**Also in Community:** Columns and Grid views, folder presets with photo, audio and video columns, Tab Sets,
-an unlimited Drop Stack to gather files and move them together, a transfer queue with session Undo, archives,
-SHA-256 verification, file tags, a command palette, Vim mode, a JSON config you can keep in your dotfiles, and 12 languages.
+**Also in Community:** Columns and Grid views, per-folder presets with photo/audio/video columns, Tab Sets, an unlimited Drop Stack, archive browsing & AES-256 ZIP creation, clipboard SHA-256 verification, file tags, command palette, Vim mode, plain JSON config, and 12 languages.
 
-**Also in Pro:** Flat View across subfolders, folder compare and one-way sync, a duplicate file finder,
-saved searches and collections, and image and PDF size reduction.
+**Also in Pro:** Flat View across subfolders, folder compare & one-way sync, SHA-256 duplicate finder, saved searches & collections, and image/PDF size reduction.
+
+---
 
 ## Download
 
-| Platform | Packages | Requirements |
-| --- | --- | --- |
-| **Windows** | Installer (`.exe`), portable `.zip` / `.7z` | Windows 10 or later, x64 |
-| **macOS** | Universal `.dmg`, or Apple silicon `.dmg` | macOS 13.1 or later, Apple silicon & Intel |
-| **Linux** | `.deb`, `.rpm`, `.AppImage`, `.flatpak` | x64 & arm64 |
+| Platform | Packages | CLI / Package Manager | Requirements |
+| --- | --- | --- | --- |
+| **Windows** | Installer (`.exe`), portable `.zip` / `.7z` | `choco install arbora` | Windows 10+, x64 |
+| **macOS** | Universal `.dmg`, Apple silicon `.dmg` | — | macOS 13.1+, Apple silicon & Intel |
+| **Linux** | `.deb`, `.rpm`, `.AppImage`, `.flatpak` | — | x64 & arm64 |
 
-**[→ Latest release on GitHub](https://github.com/ArboraFM/arbora/releases/latest)** &nbsp;or&nbsp; **[→ arborafm.dev/download](https://arborafm.dev/download)**
+**[→ Latest release on GitHub](https://github.com/ArboraFM/arbora/releases/latest)** &nbsp;·&nbsp; **[→ arborafm.dev/download](https://arborafm.dev/download)**
 
-Each release lists a `SHA256SUMS` file: `sha256sum -c SHA256SUMS --ignore-missing`.
+Verify any package with the release `SHA256SUMS`:
+
+```sh
+sha256sum -c SHA256SUMS --ignore-missing
+```
 
 > [!NOTE]
-> Arbora isn't code-signed on Windows yet, so SmartScreen shows “Windows protected your PC” the first time.
-> Click **More info**, then **Run anyway**. The [download page](https://arborafm.dev/download) walks you through it.
+> Arbora isn't code-signed on Windows yet, so SmartScreen shows “Windows protected your PC” on first run.
+> Click **More info**, then **Run anyway**. See the [download page](https://arborafm.dev/download) for step-by-step verification.
+
+---
 
 ## Community and Pro
 
 |  | Community | Pro |
 | --- | :---: | :---: |
-| Dual panes, previews, search, terminal, batch rename | ✅ | ✅ |
-| Clean Folder, Drop Stack, Theme Studio | ✅ | ✅ |
+| Dual panes, previews, ripgrep search, terminal, batch rename | ✅ | ✅ |
+| Clean Folder, Drop Stack, Theme Studio, Vim mode | ✅ | ✅ |
 | Remote connections, with search and folder jumps | One at a time | Several at once |
 | Workspaces, linked tabs, Flat View, saved searches | | ✅ |
 | Compare & Sync, Backup & Restore, Duplicate Finder | | ✅ |
-| Price | **Free, forever** | One-time purchase: **$29** Personal during the beta (regular price $49) |
+| **Price** | **Free, forever** | **One-time purchase: $29** Personal beta *(regular $49)* |
 
-Pro includes 1 year of updates, and you keep your version forever. Commercial licenses are $99 during the beta;
-see [pricing](https://arborafm.dev/license).
+Pro includes 1 year of updates, and you keep your version forever (Commercial: $99 beta · [pricing](https://arborafm.dev/license)).
+No subscription, no account, no ads — Pro keys verify offline on your device, with a 14-day free trial and 30-day money-back guarantee.
 
-No subscription, no account, no ads. Pro keys are verified offline on your device.
-There's a 14-day free trial and a 30-day money-back guarantee.
+## Switching from another file manager?
 
-## FAQ
+Honest side-by-side comparisons (including where each tool still wins):
 
-<details>
-<summary><b>Does it index my drives in the background?</b></summary>
+- **macOS:** [vs. Finder](https://arborafm.dev/compare/finder) · [vs. ForkLift](https://arborafm.dev/compare/forklift) · [vs. Path Finder](https://arborafm.dev/compare/path-finder) · [vs. QSpace](https://arborafm.dev/compare/qspace) · [vs. Bloom](https://arborafm.dev/compare/bloom)
+- **Windows:** [vs. File Explorer](https://arborafm.dev/compare/file-explorer) · [vs. Directory Opus](https://arborafm.dev/compare/directory-opus) · [vs. Total Commander](https://arborafm.dev/compare/total-commander) · [vs. XYplorer](https://arborafm.dev/compare/xyplorer) · [vs. Files](https://arborafm.dev/compare/files) · [vs. File Pilot](https://arborafm.dev/compare/file-pilot)
+- **Linux & Cross-platform:** [vs. Dolphin](https://arborafm.dev/compare/dolphin) · [vs. Double Commander](https://arborafm.dev/compare/double-commander) · [vs. RustyFiles](https://arborafm.dev/compare/rustyfiles)
 
-No. There's no background daemon scanning your disk. Searches run only when you ask: ripgrep's engine locally,
-the server's own `grep` or SFTP remotely. Folder reads cancel as soon as you navigate away.
-</details>
+## Shape Arbora
 
-<details>
-<summary><b>Will Arbora litter my folders with hidden metadata files?</b></summary>
-
-Never. Tags, collections and folder indexes are stored in Arbora's own config folder, not next to your files.
-Uninstall it and your filesystem is untouched.
-</details>
-
-<details>
-<summary><b>How does Arbora keep file operations safe?</b></summary>
-
-Replacements are staged next to the original before they're committed, batch renames preview every change,
-and supported local moves, copies and renames can be undone for the rest of the session.
-</details>
+- ⭐ **Support & follow releases:** Star [`ArboraFM/arbora`](https://github.com/ArboraFM/arbora) (or Watch → Releases only)
+- 👍 **Vote on the roadmap:** Add a 👍 reaction to [open feature requests](https://github.com/ArboraFM/arbora/issues?q=is%3Aopen+label%3Afeature-request+sort%3Areactions-%2B1-desc) — requests are prioritized by upvotes
+- 💡 **Request a feature:** [Open a feature request](https://github.com/ArboraFM/arbora/issues/new?template=feature_request.yml)
+- 🐞 **Report a bug:** [Open a bug report](https://github.com/ArboraFM/arbora/issues/new?template=bug_report.yml)
+- 💬 **Show & tell, themes, Q&A:** [Discussions](https://github.com/ArboraFM/arbora/discussions)
+- 🔒 **Security issue?** See [SECURITY.md](.github/SECURITY.md)
+- ✉️ **Licenses & private inquiries:** hello@arborafm.dev
 
 <details>
-<summary><b>Is the UI native or a webview?</b></summary>
+<summary><b>FAQ:</b> telemetry, safety, architecture &amp; source code</summary>
 
-Arbora uses [Tauri](https://tauri.app): the UI renders in your OS's own webview (no bundled Chromium), while all
-state, filesystem I/O, search and SSH run in a multithreaded Rust + Tokio backend.
+- **How does Arbora keep file operations safe?** Replacements stage next to the original before committing, Trash receipts are verified, batch renames detect swap cycles with character-level previews, and supported local moves/copies/renames can be undone for the rest of the session.
+- **What does Arbora send over the network?** Only an optional startup update check (app version, platform, a random install ID, and a short license fingerprint if Pro/trial is active). Turn it off in **Settings → Behaviour**.
+- **Where is the source code?** Arbora is closed source. This repository hosts its public releases, Chocolatey source, issue tracker, and discussions.
+
 </details>
-
-<details>
-<summary><b>Where is the AI assistant?</b></summary>
-
-Nowhere. It's a file manager. Arbora has zero AI features, and it's staying that way.
-</details>
-
-<details>
-<summary><b>What does Arbora send over the network?</b></summary>
-
-Only an optional update check at startup: app version, platform, a random install ID and, if you have one,
-a short fingerprint of your Pro license or trial. You can turn it off in Settings → Behaviour.
-</details>
-
-<details>
-<summary><b>Where is the source code?</b></summary>
-
-Arbora is closed source. This repository hosts its releases, issue tracker and discussions.
-</details>
-
-## Feedback
-
-- 🐞 **Found a bug?** [Open a bug report](https://github.com/ArboraFM/arbora/issues/new?template=bug_report.yml)
-- 💡 **Have an idea?** [Request a feature](https://github.com/ArboraFM/arbora/issues/new?template=feature_request.yml), or upvote existing ones with 👍
-- 💬 **Questions, tips, show and tell:** [Discussions](https://github.com/ArboraFM/arbora/discussions)
-- 🔒 **Security issue?** See [SECURITY.md](.github/SECURITY.md); please don't open a public issue
-- ✉️ **Licenses and everything else:** hello@arborafm.dev
 
 <div align="center">
 <br>
